@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Text Simplification &amp; Evaluation Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Main page container -->
+  <div class="app-container">
+
+    <!-- Page Header -->
+    <header class="app-header">
+      <h1>Educational Text Simplification &amp; Evaluation Tool</h1>
+      <p class="subtitle">
+        Paste an educational paragraph below to simplify difficult vocabulary and complex sentences,
+        then evaluate how well the simplified version preserves meaning and improves readability.
+      </p>
+    </header>
+
+    <!-- Input Section: Textarea, sample buttons, validation error, and action buttons -->
+    <section class="card input-section" aria-labelledby="input-heading">
+      <div class="section-header">
+        <h2 id="input-heading">1. Enter Educational Text</h2>
+        <!-- Quick sample buttons so users can test the tool with one click -->
+        <div class="sample-buttons">
+          <span class="sample-label">Try a sample:</span>
+          <button type="button" class="btn btn-secondary btn-small" data-sample="biology">Biology</button>
+          <button type="button" class="btn btn-secondary btn-small" data-sample="physics">Physics</button>
+          <button type="button" class="btn btn-secondary btn-small" data-sample="history">History</button>
+        </div>
+      </div>
+
+      <label for="input-text" class="sr-only">Educational paragraph input</label>
+      <textarea
+        id="input-text"
+        rows="6"
+        placeholder="Paste or type an educational paragraph here (at least 10 characters and 3 words)..."
+      ></textarea>
+
+      <!-- Live character & word counter + action buttons -->
+      <div class="input-footer">
+        <span id="input-stats" class="input-stats">0 words | 0 characters</span>
+        <div class="action-buttons">
+          <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+          <button type="button" id="simplify-btn" class="btn btn-primary">Simplify &amp; Evaluate</button>
+        </div>
+      </div>
+
+      <!-- Error message box (hidden unless validation fails) -->
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+    </section>
+
+    <!-- Results Section (hidden until the user clicks "Simplify & Evaluate") -->
+    <main id="results-section" class="results-section hidden">
+
+      <!-- Side-by-Side Text Comparison -->
+      <section class="card comparison-section" aria-labelledby="comparison-heading">
+        <div class="section-header">
+          <h2 id="comparison-heading">2. Original vs. Simplified Text</h2>
+          <!-- Color legend explaining what each highlight means -->
+          <div class="legend">
+            <span class="legend-item"><span class="swatch swatch-difficult"></span> Difficult word</span>
+            <span class="legend-item"><span class="swatch swatch-simplified"></span> Simpler word</span>
+            <span class="legend-item"><span class="swatch swatch-sentence"></span> Simplified sentence</span>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="text-panel">
+            <h3>Original Educational Text</h3>
+            <div id="original-output" class="text-display"></div>
+          </div>
+
+          <div class="text-panel">
+            <h3>Generated Simplified Text</h3>
+            <div id="simplified-output" class="text-display"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Identified Difficult Words and Their Simpler Alternatives -->
+      <section class="card vocab-section" aria-labelledby="vocab-heading">
+        <h2 id="vocab-heading">3. Identified Difficult Words &amp; Simpler Alternatives</h2>
+        <div id="vocab-list" class="vocab-list"></div>
+      </section>
+
+      <!-- Evaluation Scores: Overall Score + 6 Individual Parameters -->
+      <section class="card evaluation-section" aria-labelledby="eval-heading">
+        <h2 id="eval-heading">4. Simplification Quality Evaluation</h2>
+
+        <!-- Overall Score Summary Card -->
+        <div id="overall-score-card" class="overall-card">
+          <div class="overall-score-left">
+            <span class="overall-label">Overall Simplification Quality Score</span>
+            <div class="overall-value-row">
+              <span id="overall-score" class="overall-score">0%</span>
+              <span id="overall-badge" class="quality-badge">--</span>
+            </div>
+          </div>
+          <p id="overall-feedback" class="overall-feedback"></p>
+        </div>
+
+        <!-- Grid of the 6 Evaluation Parameter Cards -->
+        <div id="parameters-grid" class="parameters-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Load modules in order: simplifier -> evaluator -> app controller -->
+  <script src="js/simplifier.js"></script>
+  <script src="js/evaluator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
